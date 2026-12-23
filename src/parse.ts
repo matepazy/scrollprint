@@ -12,6 +12,8 @@ export interface TikTokData {
   shares: Typed[];
   /** `text` is the account followed. */
   follows: Typed[];
+  /** When each new follower arrived. */
+  followers: number[];
   lives: number[];
   saved: Record<SavedKind, number[]>;
   posts: { t: number; likes: number }[];
@@ -35,6 +37,7 @@ const SECTIONS = {
   comments: ['comments'],
   shares: ['sharehistory'],
   follows: ['following', 'followinglist'],
+  followers: ['follower', 'followers', 'followerlist'],
   posts: ['posts', 'videos'],
   lives: ['watchlivehistory'],
   savedVideos: ['favoritevideos', 'favouritevideos'],
@@ -131,6 +134,7 @@ export function parseExport(root: unknown): TikTokData {
     comments: read(SECTIONS.comments, (o, t) => ({ t, text: field(o, 'comment', 'commentcontent') })).filter((c) => c.text),
     shares: read(SECTIONS.shares, (o, t) => ({ t, text: field(o, 'method') })),
     follows: read(SECTIONS.follows, (o, t) => ({ t, text: field(o, 'username').replace(/^@/, '') })),
+    followers: times(SECTIONS.followers),
     lives: liveTimes(findSection(root, SECTIONS.lives)),
     saved: {
       videos: times(SECTIONS.savedVideos),

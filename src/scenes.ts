@@ -41,14 +41,14 @@ export interface Scene {
 }
 
 export const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-const num = (n: number) => Math.round(n).toLocaleString('en-US');
+export const num = (n: number) => Math.round(n).toLocaleString('en-US');
 const one = (n: number) => n.toLocaleString('en-US', { maximumFractionDigits: 1 });
-const plural = (n: number, w: string) => `${num(n)} ${w}${Math.round(n) === 1 ? '' : 's'}`;
+export const plural = (n: number, w: string) => `${num(n)} ${w}${Math.round(n) === 1 ? '' : 's'}`;
 const hour = (h: number) => `${h % 12 || 12} ${h < 12 ? 'AM' : 'PM'}`;
 const time = (t: number) => new Date(t).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
 const dateOf = (year: number, index: number) =>
   new Date(year, 0, 1 + index).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
-const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
+export const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 
 const kicker = (t: string) => `<p class="kicker" data-in>${t}</p>`;
@@ -57,7 +57,22 @@ const note = (t: string) => `<p class="note" data-in style="--d:.8s">${t}</p>`;
 const big = (t: string, count?: number) =>
   `<p class="big" data-fit data-in style="--d:.15s"><span${count === undefined ? '' : ` data-count="${count}"`}>${t}</span></p>`;
 /** Text the viewer typed: escaped, and covered while hidden. */
-const typed = (t: string) => `<span class="typed">${esc(t)}</span>`;
+export const typed = (t: string) => `<span class="typed">${esc(t)}</span>`;
+
+export const duration = (ms: number) => {
+  const m = Math.round(ms / 60_000);
+  if (m >= 2880) return `${one(m / 1440)} days`;
+  return m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${m} min`;
+};
+/** TikTok's names for share methods: as a label, and after "mostly by". */
+export const SHARE_WAYS: Record<string, { name: string; by: string }> = {
+  copy: { name: 'Copied link', by: 'copying the link' },
+  'copy link': { name: 'Copied link', by: 'copying the link' },
+  chat: { name: 'TikTok messages', by: 'TikTok messages' },
+  whatsapp: { name: 'WhatsApp', by: 'WhatsApp' },
+  instagram: { name: 'Instagram', by: 'Instagram' },
+  sms: { name: 'Text message', by: 'text message' },
+};
 
 const LANDMARKS: [number, string, string][] = [
   [8849, 'Mount Everest', 'Mount Everests'],
@@ -310,7 +325,6 @@ export function buildScenes(s: Stats, portrait: boolean): Scene[] {
     card: () => ({ kicker: 'For later, I saved', value: num(s.savedTotal), line: `${s.savedTotal === 1 ? 'thing' : 'things'} on TikTok. Later has not arrived.` }),
   });
 
-  const ways: Record<string, string> = { copy: 'copying the link', 'copy link': 'copying the link', chat: 'TikTok messages', whatsapp: 'WhatsApp', instagram: 'Instagram', sms: 'text message' };
   const how = s.topShare?.text ?? '';
   add(s.shares > 0 && {
     id: 'shares', label: 'Shares', bg: INK.tomato, fg: INK.oxblood, accent: INK.butter, bleed: true,
@@ -319,7 +333,7 @@ export function buildScenes(s: Stats, portrait: boolean): Scene[] {
       .map((i) => `<svg viewBox="0 0 40 40" style="--i:${i};--y:${(i * 37) % 62};--s:${0.7 + ((i * 13) % 10) / 9}"><path d="M2 20L38 3L27 37L18 25Z"/><path class="fold" d="M18 25L38 3L14 22Z"/></svg>`)
       .join('')}</div>`,
     copy: `${kicker('“Omg this is so you.” You sent that')}${big(`${num(s.shares)} ${s.shares === 1 ? 'time' : 'times'}`)}${roast(
-      `${how ? `Mostly by ${esc(ways[how] ?? clip(how, 24))}. ` : ''}${s.shares > 100 ? 'Your friends have muted you with love.' : 'It was them, every time.'}`,
+      `${how ? `Mostly by ${esc(SHARE_WAYS[how]?.by ?? clip(how, 24))}. ` : ''}${s.shares > 100 ? 'Your friends have muted you with love.' : 'It was them, every time.'}`,
     )}`,
     card: () => ({ kicker: 'I told friends “this is so you”', value: `${num(s.shares)} ${s.shares === 1 ? 'time' : 'times'}`, line: 'I was right every time.' }),
   });
@@ -419,7 +433,7 @@ export function buildScenes(s: Stats, portrait: boolean): Scene[] {
       <p class="note" data-in style="--d:.4s">Each ridge is two weeks, January in the middle. Midnight is at the top, noon at the bottom. Thicker means more videos.</p>
       <p class="sticker" id="tally"></p>
       <dl data-in style="--d:.6s"><div><dt>Videos</dt><dd>${num(s.videos)}</dd></div><div><dt>Time</dt><dd>${timeValue}</dd></div><div><dt>Thumb</dt><dd>${dist}</dd></div></dl>
-      <div class="actions" data-in style="--d:.8s"><button class="btn" data-act="share">Get my card</button><button class="btn ghost" data-act="replay">Play again</button><button class="btn ghost" data-act="exit">Start over</button></div>`,
+      <div class="actions" data-in style="--d:.8s"><button class="btn" data-act="share">Get my card</button><button class="btn ghost" data-act="stats">All my stats</button><button class="btn ghost" data-act="replay">Play again</button></div>`,
     card: () => ({ kicker: `${s.user ? `@${s.user}` : 'My'} ${s.year} scrollprint`, value: s.persona.name, line: `${num(s.videos)} videos · ${timeValue} · ${dist} of thumb` }),
     enter: (el, { still, memo }) => {
       const sec = Math.max(1, Math.round((Date.now() - memo.startedAt) / 1000));

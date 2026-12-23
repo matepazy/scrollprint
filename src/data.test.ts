@@ -1,6 +1,7 @@
 import { strToU8, zipSync } from 'fflate';
 import { describe, expect, it } from 'vitest';
 import { demoExport } from './demo';
+import { computeDetails } from './details';
 import { parseDate, parseExport, readExport } from './parse';
 import { computeStats, emojiIn, guessAt, persona, verdict, yearsIn } from './stats';
 
@@ -89,6 +90,18 @@ describe('stats', () => {
     const y = computeStats(parseExport({ 'Watch History': list }), 2026);
     expect(y.streak).toEqual({ start: 60, n: 3 });
     expect(y.week).toEqual([2, 1, 1, 0, 0, 0, 0]);
+  });
+  it('works out visits, skips, breaks and rankings for the stats page', () => {
+    const t0 = new Date(2026, 2, 2, 20).getTime(); // a Monday
+    const list = [0, 2, 40, 3600, 3700, 90_000].map((x) => w(new Date(t0 + x * 1000)));
+    const d = computeDetails(parseExport({ 'Watch History': list, 'Follower List': { FansList: [{ Date: '2026-03-05 10:00:00' }] }, Searches: { SearchList: [{ Date: '2026-03-05 10:00:00', SearchTerm: 'A' }, { Date: '2025-03-05 10:00:00', SearchTerm: 'old' }] } }), 2026);
+    expect([d.visits, d.skips, d.activeDays, d.followers]).toEqual([3, 1, 2, 1]);
+    expect(d.longestBreak).toEqual({ start: t0 + 3_700_000, end: t0 + 90_000_000 });
+    expect(d.longVisits.map((v) => v.n)).toEqual([2, 3]);
+    expect(d.heat[0][20]).toBe(3);
+    expect(d.searches).toEqual([{ text: 'a', n: 1 }]);
+    expect(d.months.map((m) => m.name)).toEqual(['Videos', 'Searches', 'New followers']);
+    expect(d.covered).toEqual([2, 2]);
   });
   it('separates years', () => {
     const d = parseExport(oldShape);

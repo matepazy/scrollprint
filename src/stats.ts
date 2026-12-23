@@ -2,7 +2,7 @@ import type { SavedKind, TikTokData } from './parse';
 
 const MIN = 60_000;
 /** A longer pause than this between two videos starts a new session. */
-const SESSION_GAP = 5 * MIN;
+export const SESSION_GAP = 5 * MIN;
 /** No single video counts for more than this. */
 const MAX_VIDEO = 3 * MIN;
 /** Assumed length of a session's last video, which has no "next video" to time it by. */
@@ -88,7 +88,7 @@ export function yearsIn(data: TikTokData): { year: number; videos: number }[] {
   return [...m].map(([year, videos]) => ({ year, videos })).sort((a, b) => b.year - a.year);
 }
 
-function ranked(items: Iterable<string>): Count[] {
+export function ranked(items: Iterable<string>): Count[] {
   const m = new Map<string, number>();
   for (const i of items) m.set(i, (m.get(i) ?? 0) + 1);
   return [...m].map(([text, n]) => ({ text, n })).sort((a, b) => b.n - a.n);
@@ -97,6 +97,12 @@ function ranked(items: Iterable<string>): Count[] {
 const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
 export const emojiIn = (s: string) =>
   [...segmenter.segment(s)].map((g) => g.segment).filter((g) => /\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F/u.test(g));
+
+/** Hashtags in a caption, each once, without the ones people add to everything. */
+export const hashtagsIn = (caption: string) =>
+  [...new Set(caption.toLowerCase().match(/#[\p{L}\p{N}_]+/gu) ?? [])].filter(
+    (h) => !/^#(fyp|foryou|foryoupage|fy|viral|xyzbca|fypシ|fypage|trending|tiktok)$/.test(h),
+  );
 
 export function videoId(link: string): string {
   return /\/video\/(\d+)/.exec(link)?.[1] ?? '';
@@ -187,9 +193,7 @@ export function computeStats(data: TikTokData, year: number): Stats {
     topEmoji: ranked(comments.flatMap((c) => emojiIn(c.text)))[0] ?? null,
     topComment: ranked(comments.map((c) => c.text))[0] ?? null,
     rewatch: top && top.n >= 3 ? { id: top.text, n: top.n } : null,
-    hashtags: ranked(watches.flatMap((w) => [...new Set(w.caption.toLowerCase().match(/#[\p{L}\p{N}_]+/gu) ?? [])]))
-      .filter((h) => !/^#(fyp|foryou|foryoupage|fy|viral|xyzbca|fypシ|fypage|trending|tiktok)$/.test(h.text))
-      .slice(0, 5),
+    hashtags: ranked(watches.flatMap((w) => hashtagsIn(w.caption))).slice(0, 5),
     streak,
     week,
     shares: shares.length,

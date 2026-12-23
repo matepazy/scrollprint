@@ -306,6 +306,51 @@ a.btn { text-decoration: none; }
 #guess::-webkit-slider-thumb { appearance: none; width: 50px; height: 50px; border-radius: 50%; background: var(--accent); border: 6px solid var(--fg); }
 #guess::-moz-range-thumb { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); border: 6px solid var(--fg); }
 
+/* All your stats: one pink page, one blue for every mark. */
+#stats { --bg: var(--flamingo); --fg: var(--oxblood); position: fixed; inset: 0; z-index: 60; overflow-y: auto; background: var(--bg); animation: rise .5s var(--out-expo); }
+#stats .bar { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; gap: 12px; padding: max(12px, env(safe-area-inset-top)) var(--pad) 12px; background: var(--bg); }
+#stats .bar .btn { min-height: 46px; padding: 8px 20px; }
+#stats-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: clamp(48px, 6vw, 88px) clamp(32px, 5vw, 88px); max-width: 1360px; margin: 0 auto; padding: 12px var(--pad) max(80px, env(safe-area-inset-bottom)); }
+#stats-body > header, #stats-body .wide { grid-column: 1 / -1; }
+#stats-body > header p { margin-bottom: 14px; font-weight: 600; }
+#stats sup { line-height: 0; }
+#stats h1 { font-size: clamp(46px, 8vw, 118px); }
+#stats h1:focus { outline: 0; }
+#stats h2 { font-size: clamp(26px, 3vw, 42px); margin-bottom: 14px; }
+.block { min-width: 0; }
+.block > .note { margin-bottom: 12px; }
+.block dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(130px, 16vw, 210px), 1fr)); gap: 26px 20px; margin-bottom: 20px; }
+.block dt { font-size: 15px; font-weight: 600; line-height: 1.25; }
+.block dd { margin: 6px 0 0; font-size: clamp(24px, 2.6vw, 36px); }
+.block ol { padding: 0; list-style: none; }
+.block details ol, .block ol:not(.months) { display: grid; gap: 6px; }
+.block li { min-width: 0; }
+.block ol:not(.months) li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; font-weight: 600; }
+.block ol:not(.months) li::after { content: ''; grid-column: 1 / -1; height: 8px; width: max(var(--w), 4px); border-radius: 0 4px 4px 0; background: var(--cobalt); }
+.block li span { overflow-wrap: anywhere; }
+.block .em { font-size: 24px; line-height: 1.2; }
+.block summary { padding: 12px 0; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.block summary { list-style: none; }
+.block summary::-webkit-details-marker { display: none; }
+.block details[open] summary { display: none; }
+.block details[open] { margin-top: 6px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.tabs button { min-height: 44px; padding: 0 16px; border-radius: 99px; box-shadow: inset 0 0 0 2px currentColor; font-weight: 700; font-size: 16px; }
+.tabs [aria-pressed='true'] { background: var(--oxblood); color: var(--flamingo); }
+.months { height: clamp(220px, 34vh, 340px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(3px, .8vw, 12px); }
+.months li { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 6px; text-align: center; }
+.months b { font-size: clamp(11px, 1.2vw, 16px); }
+.months i { align-self: end; height: max(calc(var(--h) * 100%), 2px); border-radius: 4px 4px 0 0; background: var(--cobalt); }
+.months em { font-style: normal; font-weight: 700; font-size: 15px; }
+.readout { min-height: 1.5em; margin-bottom: 12px; font-weight: 700; }
+.heat { width: 100%; table-layout: fixed; border-spacing: 2px; }
+.heat th { font-size: 13px; font-weight: 700; text-align: left; white-space: nowrap; }
+.heat tr > :first-child { width: 18px; }
+.heat tbody td { height: clamp(26px, 3.2vw, 42px); border-radius: 3px; background: color-mix(in oklab, var(--cobalt) var(--v), #ffc9e8); }
+.heat .picked { outline: 3px solid var(--oxblood); }
+.scale { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 14px; font-weight: 600; }
+.scale i { width: 120px; height: 12px; border-radius: 3px; background: linear-gradient(90deg in oklab, #ffc9e8, var(--cobalt)); }
+
 /* Controls sit where TikTok keeps them */
 #bar { position: absolute; z-index: 50; left: 0; right: 0; top: env(safe-area-inset-top); height: 5px; }
 #bar i { display: block; height: 100%; background: var(--fg); transform-origin: 0 0; transform: scaleX(var(--p)); transition: transform .5s var(--out-expo); }

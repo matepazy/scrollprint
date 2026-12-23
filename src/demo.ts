@@ -28,6 +28,7 @@ export function demoExport(now = new Date()): unknown {
   const saved: Record<string, object[]> = { Videos: [], Sounds: [], Hashtags: [], Effects: [] };
   const follows: object[] = [];
   const posts: object[] = [];
+  const followers: object[] = [];
   const lives: Record<string, object> = {};
   const year = now.getFullYear();
   const dayCount = Math.max(1, Math.round((now.getTime() - new Date(year, 0, 1).getTime()) / 86_400_000));
@@ -44,9 +45,10 @@ export function demoExport(now = new Date()): unknown {
       if (rnd() < 0.005) shares.push({ Date: fmt(t), Link: link(id), Method: pickTop(['chat', 'copy', 'whatsapp', 'instagram']) });
       if (rnd() < 0.006) saved[pickTop(['Videos', 'Sounds', 'Hashtags', 'Effects'])].push({ Date: fmt(t), Link: link(id) });
       if (rnd() < 0.001) follows.push({ Date: fmt(t), UserName: `${pickTop(['capybara.daily', 'pasta.grandpa', 'cat.court', 'tidy.tina'])}${follows.length || ''}` });
+      if (rnd() < 0.0008) followers.push({ Date: fmt(t), UserName: `viewer${followers.length}` });
       if (rnd() < 0.0009) lives[`73${watches.length}`] = { WatchTime: fmt(t), Link: '' };
       if (rnd() < 0.0003) posts.push({ Date: fmt(t), Link: '', Likes: String(Math.floor(rnd() ** 4 * 900)) });
-      t += 4000 + rnd() ** 2.5 * 90_000;
+      t += 1500 + rnd() ** 2.5 * 95_000;
     }
   };
   for (let d = 0; d < dayCount; d++) {
@@ -71,6 +73,7 @@ export function demoExport(now = new Date()): unknown {
       'Favorite Effects': { FavoriteEffectsList: saved.Effects },
       'Share History': { ShareHistoryList: shares },
       'Following List': { Following: follows },
+      'Follower List': { FansList: followers },
     },
     Comment: { Comments: { CommentsList: comments } },
     Video: { Videos: { VideoList: posts } },

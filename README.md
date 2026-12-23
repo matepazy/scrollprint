@@ -1,4 +1,4 @@
-# tiktok-wrapped
+# scrollprint
 
 **Scrollprint** turns a TikTok data export into a swipeable, slightly judgmental yearly wrapped. It is a static site: the file is parsed in the visitor's browser and never uploaded.
 
@@ -16,6 +16,7 @@ npm run build    # static site in dist/, host it anywhere
 | `src/parse.ts` | Reads the `.zip` or `.json`. Sections are found by name at any depth because TikTok renames and moves them. Direct messages are never opened. |
 | `src/stats.ts` | Turns one year of data into the numbers. |
 | `src/scenes.ts` | One entry per scene: colours, copy, visual, music mood and share card. A scene is only added when its data exists. |
+| `src/details.ts`, `src/statspage.ts` | The "All your stats" page that opens from the ending. |
 | `src/print.ts` | The scrollprint, a fingerprint drawn from watch history. |
 | `src/audio.ts` | The soundtrack, synthesised live. |
 | `src/fx.ts` | Hearts, emoji, confetti and vibration. |

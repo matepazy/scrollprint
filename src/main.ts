@@ -4,11 +4,13 @@ import './style.css';
 import { Soundtrack } from './audio';
 import { cardBlob, coloursFor, coloursOf, drawCard, PALETTES, STYLES, type CardStyle } from './card';
 import { demoExport } from './demo';
+import { computeDetails } from './details';
 import { parseExport, type TikTokData } from './parse';
 import { buzz, Effects } from './fx';
 import { mountPrint } from './print';
 import { buildScenes, INK, type Scene, type Stage } from './scenes';
 import { computeStats, yearsIn, type Stats } from './stats';
+import { renderStats } from './statspage';
 import type { WorkerReply } from './worker';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -27,6 +29,7 @@ let leave: (() => void) | void;
 let hideWords = false;
 let counting = 0;
 let playing: () => void = () => {};
+let source: TikTokData;
 const stage: Stage = {
   still,
   sound,
@@ -164,6 +167,7 @@ addEventListener('drop', (e) => {
 /* ---------- The show ---------- */
 
 function play(d: TikTokData, year: number) {
+  source = d;
   playing = () => play(d, year);
   stage.memo = { guess: null, hearts: 0, startedAt: Date.now(), revealed: false };
   stats = computeStats(d, year);
@@ -282,6 +286,8 @@ addEventListener('resize', () => {
   reel.scrollTo({ top: current * reel.clientHeight, behavior: 'instant' });
 });
 addEventListener('keydown', (e) => {
+  // Handled here so that one Escape closes only the stats page, not the show under it as well.
+  if (!$('stats').hidden) return void (e.key === 'Escape' && closeStats());
   if ($('show').hidden || sheet.open || e.ctrlKey || e.metaKey || e.altKey) return;
   const onButton = (e.target as HTMLElement).closest?.('button');
   if (['ArrowDown', 'ArrowRight', 'PageDown'].includes(e.key) || (e.key === ' ' && !onButton)) go(current + 1);
@@ -305,7 +311,9 @@ function toggleSound() {
 }
 function setHidden(h: boolean) {
   hideWords = h;
-  $('show').classList.toggle('hide-words', h);
+  for (const id of ['show', 'stats']) $(id).classList.toggle('hide-words', h);
+  $('stats-hide').setAttribute('aria-pressed', String(h));
+  $('stats-hide').textContent = h ? 'Show my words' : 'Hide my words';
   $('r-hide').setAttribute('aria-pressed', String(h));
   $('sheet-hide').textContent = h ? 'Show my words' : 'Hide my words';
 }
@@ -313,6 +321,31 @@ $('r-exit').onclick = exit;
 $('r-sound').onclick = toggleSound;
 $('r-hide').onclick = () => setHidden(!hideWords);
 $('r-share').onclick = () => void openSheet();
+
+/* The stats page lies over the finished show, so going back returns to the ending. */
+function openStats() {
+  leave?.();
+  leave = undefined;
+  renderStats($('stats-body'), stats, computeDetails(source, stats.year));
+  $('stats-hide').hidden = !$('stats-body').querySelector('.typed');
+  $('stats').hidden = false;
+  $('show').inert = true;
+  $('stats').scrollTop = 0;
+  sound.setMood({ level: 0, cutoff: 900, shift: 0 });
+  theme(INK.flamingo);
+  $('stats-body').querySelector('h1')!.focus();
+}
+function closeStats() {
+  $('stats').hidden = true;
+  $('show').inert = false;
+  const scene = scenes[current];
+  leave = scene.enter?.(slots[current], stage);
+  sound.setMood(scene.mood);
+  theme(scene.bg);
+  slots[current].querySelector<HTMLElement>('[data-act=stats]')?.focus({ preventScroll: true });
+}
+$('stats-back').onclick = closeStats;
+$('stats-hide').onclick = () => setHidden(!hideWords);
 
 reel.addEventListener('click', (e) => {
   const b = (e.target as HTMLElement).closest<HTMLElement>('button');
@@ -322,7 +355,7 @@ reel.addEventListener('click', (e) => {
     leave = undefined;
     playing();
   }
-  if (b?.dataset.act === 'exit') screen('landing');
+  if (b?.dataset.act === 'stats') openStats();
   if (b?.dataset.video) {
     const f = document.createElement('iframe');
     f.className = 'player';
