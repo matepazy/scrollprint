@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "privacy.html"
+        ],
+        "createdAt": "2026-12-23T22:17:33.912Z",
+        "reason": "Claude: false positive. Styles load through src/privacy.ts; rendered sizes on a 390px phone are h1 52px, h2 24px, body 18px, so steps are 2.2x and 1.33x"
+      }
+    ]
+  }
+}

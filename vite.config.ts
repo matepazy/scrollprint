@@ -16,7 +16,7 @@ const CSP = [
 ].join('; ');
 
 export default defineConfig({
-  build: { modulePreload: { polyfill: false } },
+  build: { modulePreload: { polyfill: false }, rolldownOptions: { input: ['index.html', 'privacy.html'] } },
   worker: { format: 'es' },
   plugins: [
     {
