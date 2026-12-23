@@ -1,0 +1,25 @@
+# Scrollprint
+
+> A free website that turns a person's TikTok data export into a swipeable yearly wrapped. The file is read in the browser and never uploaded.
+
+- Made by matepazy (https://matepazy.com). Independent, not affiliated with TikTok.
+- No accounts, analytics or ads. Direct messages in the export are skipped.
+- No AI reads the person's file. The numbers come from ordinary code and the jokes were written in advance.
+- The site was designed and directed by matepazy. The code was written with Claude, an AI by Anthropic.
+- Watch time, visits, skips and breaks are estimates based on the gaps between videos, because TikTok's export has no watch durations.
+- TikTok's own player loads only if the person asks to see their most replayed video.
+
+## How to get the file
+
+1. In the TikTok app, tap Profile, then the menu, then Settings and privacy.
+2. Tap Account, then Download your data.
+3. Include all data and choose JSON as the file format. TXT does not work.
+4. Tap Request data. It may take a few days, and TikTok sends a notification in the app.
+5. Go back to Download your data, tap Download data, then Download. The file is available for up to 4 days.
+6. Open the .zip on Scrollprint. It does not need to be unpacked.
+
+## Pages
+
+- [Scrollprint](https://scrollprint.matepazy.com/): open a file or play the demo
+- [Get your file](https://scrollprint.matepazy.com/#how): the tutorial, with answers to common problems
+- [Privacy](https://scrollprint.matepazy.com/privacy): what happens to data, and how AI was used
