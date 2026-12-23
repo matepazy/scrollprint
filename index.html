@@ -7,6 +7,7 @@
     <meta name="description" content="Open your TikTok data export and watch your year back. Your file is read on your device and never uploaded." />
     <meta name="theme-color" content="#FF9FD6" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
@@ -14,14 +15,14 @@
       <section class="hero">
         <canvas id="hero-print" aria-hidden="true"></canvas>
         <div class="hero-copy">
-          <p class="brand">Scrollprint</p>
+          <p class="brand"><img src="/wordmark.svg" alt="Scrollprint" width="451" height="98" /></p>
           <h1>Your thumb had a year.</h1>
           <p class="lede">Open your TikTok data and watch it back: the hours, the 3 AMs, the video you replayed far too often.</p>
           <div class="actions">
             <label class="btn" id="pick"><input type="file" id="file" accept=".json,.zip,.txt,application/json,application/zip" /><span>Open my TikTok file</span></label>
             <button class="btn ghost" id="demo">Play the demo</button>
           </div>
-          <p class="note">Your file is read on this device and never uploaded.</p>
+          <p class="note">Your file is read on this device and never uploaded. <a href="/privacy">How privacy works</a></p>
           <p id="error" role="alert"></p>
         </div>
       </section>
@@ -39,10 +40,11 @@
         <h2>What happens to your data</h2>
         <p>Your TikTok file is read on your device and never uploaded. There are no accounts, analytics or ads, and your direct messages are skipped. Close the tab and it’s all gone.</p>
         <p>One scene can show your most replayed video using TikTok’s own player. It only loads if you press the button, and then TikTok sees that request.</p>
-        <p><a href="/privacy.html">Read the privacy page</a></p>
+        <p><a href="/privacy">Read the privacy page</a></p>
       </section>
       <footer>
         <p>Scrollprint is an independent project. It isn’t affiliated with TikTok.</p>
+        <p class="made"><a href="/privacy">Privacy</a></p>
         <p class="made">Made by <a href="https://matepazy.com">matepazy</a> with ❤️</p>
       </footer>
     </main>

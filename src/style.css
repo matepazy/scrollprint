@@ -38,7 +38,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .hero { position: relative; min-height: 100dvh; display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; padding: var(--pad); overflow: hidden; }
 #hero-print { position: absolute; right: -6vw; top: -6%; width: 58vw; height: 112%; }
 .hero-copy { position: relative; display: grid; gap: 24px; justify-items: start; }
-.brand { font: 800 22px var(--display); font-stretch: 130%; }
+.brand { line-height: 0; }
+.brand img { width: clamp(170px, 17vw, 260px); height: auto; }
 .hero h1 { font-size: clamp(56px, 9.2vw, 168px); font-stretch: 90%; }
 .lede { font-size: clamp(19px, 1.7vw, 25px); max-width: 30ch; line-height: 1.35; }
 #pick { position: relative; }
@@ -58,11 +59,17 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .private p + p { margin-top: 1em; }
 footer { background: var(--butter); padding: 0 var(--pad) 40px; font-size: 15px; }
 
-.private a, .legal a, footer a { color: inherit; font-weight: 600; text-underline-offset: 4px; }
+.hero-copy a, .private a, .legal a, footer a { color: inherit; font-weight: 600; text-underline-offset: 4px; }
 .legal { background: var(--butter); }
-.legal main { max-width: 760px; padding: var(--pad); }
+.legal header, .legal main { max-width: 760px; padding: var(--pad); }
+.legal header { padding-bottom: 0; }
+.legal main { padding-top: 0; }
+.legal header a { display: inline-block; }
+/* Taller tap areas without moving the text. */
+.hero-copy a, .private a, footer a { padding: 12px 0; }
 .legal h1 { font-size: clamp(52px, 9vw, 110px); margin: 32px 0 24px; }
 .legal .lede { max-width: none; font-weight: 600; }
+.legal .note { font-size: 16px; }
 .legal h2 { font-size: clamp(24px, 3vw, 34px); margin: 48px 0 14px; }
 .legal p + p { margin-top: 1em; }
 
@@ -302,8 +309,8 @@ a.btn { text-decoration: none; }
 
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; align-items: end; }
-  #hero-print { left: 0; right: 0; top: -4%; width: 100%; height: 50%; }
-  .hero-copy { gap: 16px; padding-top: 42dvh; }
+  #hero-print { left: 0; right: 0; top: -4%; width: 100%; height: 45%; }
+  .hero-copy { gap: 16px; padding-top: 37dvh; }
   .hero h1 { font-size: 15.5vw; }
   .how li { grid-template-columns: 2.2ch 1fr; }
   .how span { grid-column: 2; }

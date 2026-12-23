@@ -1,3 +1,4 @@
+import { drawWordmark } from './logo';
 import { drawPrint } from './print';
 import type { Scene } from './scenes';
 
@@ -53,8 +54,7 @@ export async function drawCard(canvas: HTMLCanvasElement, scene: Scene, print: n
   y -= 14;
   for (let i = kick.length - 1; i >= 0; i--, y -= 60) ctx.fillText(kick[i], M, y);
   lines.forEach((l, i) => ctx.fillText(l, M, lineTop + i * 62));
-  ctx.font = body(32);
-  ctx.fillText('Scrollprint', M, H - 76);
+  drawWordmark(ctx, M, H - 60, 250);
 }
 
 export const cardBlob = (canvas: HTMLCanvasElement) =>
