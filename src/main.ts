@@ -98,7 +98,11 @@ addEventListener('resize', paintNav);
 
 /* ---------- Opening a file ---------- */
 
-const fail = (m: string) => ($('error').textContent = m);
+function fail(m: string) {
+  $('error').textContent = m;
+  // The file may have been chosen from the tutorial, further down the page.
+  if (m) $('error').scrollIntoView({ block: 'center' });
+}
 let busy = false;
 function open(file: File) {
   if (busy) return;
@@ -147,6 +151,7 @@ $<HTMLInputElement>('file').onchange = (e) => {
   const f = (e.target as HTMLInputElement).files?.[0];
   if (f) open(f);
 };
+$('pick-again').onclick = () => $('file').click();
 $('demo').onclick = () => {
   data = null;
   play(demoData, yearsIn(demoData)[0].year);

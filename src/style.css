@@ -66,12 +66,30 @@ html { scroll-padding-top: 68px; }
 #error:not(:empty) { max-width: 46ch; padding: 14px 18px; border-radius: 16px; background: var(--oxblood); color: var(--blush); font-weight: 600; }
 .drop .hero { box-shadow: inset 0 0 0 14px var(--cobalt); }
 .how { background: var(--cobalt); color: #fff; padding: clamp(64px, 9vw, 140px) var(--pad); }
-.how h2, .private h2 { font-size: clamp(38px, 5.4vw, 92px); margin-bottom: 1em; max-width: 14ch; }
-.how ol { padding: 0; list-style: none; counter-reset: n; display: grid; }
-.how li { counter-increment: n; display: grid; grid-template-columns: 2.2ch minmax(0, 1fr) minmax(0, 1.3fr); gap: 6px 24px; align-items: baseline; padding: 20px 0; }
-.how li + li { border-top: 2px solid #ffffff40; }
-.how li::before { content: counter(n); font: 900 28px var(--display); color: var(--butter); }
-.how b { font-size: clamp(20px, 2vw, 28px); line-height: 1.2; }
+.how h2, .private h2 { font-size: clamp(38px, 5.4vw, 92px); max-width: 14ch; }
+.private h2 { margin-bottom: 1em; }
+.how .intro { margin-top: 24px; max-width: 44ch; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.35; }
+.how .part { margin-top: clamp(56px, 7vw, 104px); }
+.how h3 { margin-bottom: 28px; font: 900 clamp(26px, 3vw, 44px)/1 var(--display); letter-spacing: -.02em; }
+.how ol { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 40px 28px; }
+.how ol { counter-reset: n; }
+.how ol[start='5'] { counter-reset: n 4; }
+.how li { counter-increment: n; }
+.how h4 { display: flex; gap: 10px; margin: 18px 0 6px; font-size: 22px; line-height: 1.2; }
+.how h4::before { content: counter(n); font: 900 24px/1.1 var(--display); color: var(--flamingo); }
+.how li p { max-width: 40ch; }
+/* A simplified drawing of each screen, with the thing to tap filled in. */
+.mock { height: 164px; display: grid; align-content: center; gap: 8px; padding: 18px; border-radius: 22px; background: var(--flamingo); color: var(--oxblood); font-weight: 700; font-size: 16px; }
+.mock span { padding: 11px 16px; border-radius: 12px; background: #ffffff70; }
+.mock div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mock div span { padding-inline: 10px; text-align: center; }
+.mock .tap { background: var(--cobalt); color: #fff; }
+.mock .cta { border-radius: 99px; text-align: center; }
+.how .btn { --fg: var(--flamingo); --bg: var(--oxblood); margin-top: 36px; }
+.how details { max-width: 760px; border-top: 2px solid #ffffff40; }
+.how summary { padding: 16px 0; font-size: 20px; font-weight: 700; cursor: pointer; }
+.how details p { max-width: 60ch; padding-bottom: 20px; }
+.how a { color: inherit; font-weight: 600; text-underline-offset: 4px; }
 /* Tall enough for the blue section to scroll fully out from behind the navbar. */
 .private { min-height: calc(100dvh - 120px); padding: clamp(64px, 9vw, 140px) var(--pad); }
 .private p { max-width: 52ch; font-size: 20px; }
@@ -388,8 +406,6 @@ a.btn { text-decoration: none; }
   #hero-print { left: 0; right: 0; width: 100%; height: 38%; }
   .hero-copy { gap: 16px; padding-top: 34dvh; }
   .hero h1 { font-size: 15.5vw; }
-  .how li { grid-template-columns: 2.2ch 1fr; }
-  .how span { grid-column: 2; }
   .btn { min-height: 50px; padding: 10px 20px; }
   #s-finale .copy { padding-right: 0; }
   #s-finale .copy .actions { padding-right: 62px; }
