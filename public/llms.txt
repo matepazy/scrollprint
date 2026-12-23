@@ -3,6 +3,7 @@
 > A free website that turns a person's TikTok data export into a swipeable yearly wrapped. The file is read in the browser and never uploaded.
 
 - Made by matepazy (https://matepazy.com). Independent, not affiliated with TikTok.
+- Open source under GPL-3.0: https://github.com/matepazy/scrollprint
 - No accounts, analytics or ads. Direct messages in the export are skipped.
 - No AI reads the person's file. The numbers come from ordinary code and the jokes were written in advance.
 - The site was designed and directed by matepazy. The code was written with Claude, an AI by Anthropic.

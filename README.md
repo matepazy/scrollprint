@@ -12,6 +12,8 @@
 
 Open your TikTok data export and watch your year back: the hours, the 3 AMs, the video you replayed far too often. Everything happens in your browser, and your file is never uploaded. No file yet? The site has a demo.
 
+Scrollprint is free and open source, so you can check exactly what happens to your data.
+
 ## What you get
 
 - **A show, not a spreadsheet.** Up to 23 full-screen scenes with sound. You swipe, guess, double-tap and hold your thumb on the scanner.
@@ -84,4 +86,6 @@ Issues and pull requests are welcome. **Never attach or commit a real TikTok exp
 
 ## License
 
-[GPL-3.0](LICENSE). Scrollprint is an independent project and isn’t affiliated with TikTok.
+Scrollprint is open source under [GPL-3.0](LICENSE): you can use, change and share it, and versions you distribute must stay open under the same license.
+
+Scrollprint is an independent project and isn’t affiliated with TikTok.
