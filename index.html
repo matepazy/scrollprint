@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Scrollprint: your TikTok year, wrapped</title>
+    <meta name="description" content="Open your TikTok data export and watch your year back. Your file is read on your device and never uploaded." />
+    <meta name="theme-color" content="#FF9FD6" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <main id="landing">
+      <section class="hero">
+        <canvas id="hero-print" aria-hidden="true"></canvas>
+        <div class="hero-copy">
+          <p class="brand">Scrollprint</p>
+          <h1>Your thumb had a year.</h1>
+          <p class="lede">Open your TikTok data and watch it back: the hours, the 3 AMs, the video you replayed far too often.</p>
+          <div class="actions">
+            <label class="btn" id="pick"><input type="file" id="file" accept=".json,.zip,.txt,application/json,application/zip" /><span>Open my TikTok file</span></label>
+            <button class="btn ghost" id="demo">Play the demo</button>
+          </div>
+          <p class="note">Your file is read on this device and never uploaded.</p>
+          <p id="error" role="alert"></p>
+        </div>
+      </section>
+      <section class="how">
+        <h2>Don’t have your file yet?</h2>
+        <ol>
+          <li><b>Open the TikTok app</b><span>Go to Profile, then the menu, then Settings and privacy.</span></li>
+          <li><b>Find “Download your data”</b><span>It’s usually under Account. Some versions keep it under Privacy.</span></li>
+          <li><b>Choose all data, as JSON</b><span>JSON matters. The TXT version won’t work here.</span></li>
+          <li><b>Wait for TikTok</b><span>It can take a few days. Download the .zip when it’s ready, because the link expires.</span></li>
+          <li><b>Bring the .zip back here</b><span>No need to unpack it.</span></li>
+        </ol>
+      </section>
+      <section class="private">
+        <h2>What happens to your data</h2>
+        <p>Nothing leaves your device. There’s no account, no server and no tracking. Your direct messages are never read. Close the tab and it’s all gone.</p>
+        <p>One scene can show your most replayed video using TikTok’s own player. It only loads if you press the button.</p>
+      </section>
+      <footer>Scrollprint is an independent project. It isn’t affiliated with TikTok.</footer>
+    </main>
+
+    <main id="ready" hidden>
+      <div>
+        <p class="kicker" id="ready-kicker"></p>
+        <h1 id="ready-title">Which year?</h1>
+        <div id="years"></div>
+        <p class="note" id="ready-note"></p>
+        <button class="link" id="back">Use another file</button>
+      </div>
+    </main>
+
+    <div id="show" hidden>
+      <div id="reel" tabindex="-1"></div>
+      <div id="bar" aria-hidden="true"><i></i></div>
+      <nav id="rail" aria-label="Playback">
+        <button id="r-exit" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" /></svg></button>
+        <span></span>
+        <button id="r-hide" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" /><path class="slash" d="M4 20L20 4" /></svg><em>Hide</em></button>
+        <button id="r-sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9Z" /><path class="waves" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" /><path class="slash" d="M4 20L20 4" /></svg><em>Mute</em></button>
+        <button id="r-share"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 14v6h16v-6" /></svg><em>Card</em></button>
+      </nav>
+      <canvas id="fx" aria-hidden="true"></canvas>
+      <p id="live" class="sr" aria-live="polite"></p>
+    </div>
+
+    <dialog id="sheet" aria-label="Share card">
+      <canvas id="card" role="img" aria-label="Preview of your card"></canvas>
+      <div class="actions">
+        <button class="btn" id="share" hidden>Share</button>
+        <button class="btn" id="save">Download image</button>
+        <button class="btn ghost" id="sheet-hide" hidden>Hide my words</button>
+        <button class="link" id="close">Close</button>
+      </div>
+    </dialog>
+  </body>
+</html>

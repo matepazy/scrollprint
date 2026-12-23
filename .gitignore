@@ -1,0 +1,8 @@
+node_modules
+dist
+*.local
+
+# Personal TikTok exports must never be committed
+user_data*.json
+*.zip
+/exports/
