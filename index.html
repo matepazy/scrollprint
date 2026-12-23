@@ -11,11 +11,18 @@
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
+    <header class="nav">
+      <a class="brand" href="/"><img src="/wordmark.svg" alt="Scrollprint home" width="451" height="98" /></a>
+      <nav aria-label="Main">
+        <a href="#how">Get your file</a>
+        <a href="/privacy">Privacy</a>
+      </nav>
+    </header>
+
     <main id="landing">
       <section class="hero">
         <canvas id="hero-print" aria-hidden="true"></canvas>
         <div class="hero-copy">
-          <p class="brand"><img src="/wordmark.svg" alt="Scrollprint" width="451" height="98" /></p>
           <h1>Your thumb had a year.</h1>
           <p class="lede">Open your TikTok data and watch it back: the hours, the 3 AMs, the video you replayed far too often.</p>
           <div class="actions">
@@ -26,7 +33,7 @@
           <p id="error" role="alert"></p>
         </div>
       </section>
-      <section class="how">
+      <section class="how" id="how">
         <h2>Don’t have your file yet?</h2>
         <ol>
           <li><b>Open the TikTok app</b><span>Go to Profile, then the menu, then Settings and privacy.</span></li>

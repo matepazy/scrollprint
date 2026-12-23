@@ -4,6 +4,7 @@
   --display: 'Anybody Variable', 'Arial Black', sans-serif;
   --body: 'Familjen Grotesk Variable', system-ui, sans-serif;
   --pad: clamp(20px, 4.5vw, 72px);
+  --nav: clamp(84px, 8vw, 124px);
   --out-expo: cubic-bezier(.16, 1, .3, 1);
 }
 * { box-sizing: border-box; margin: 0; }
@@ -35,12 +36,29 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .kicker { font-size: clamp(19px, 2.1vw, 28px); font-weight: 600; line-height: 1.25; text-wrap: balance; }
 
 /* Landing */
-.hero { position: relative; min-height: 100dvh; display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; padding: var(--pad); overflow: hidden; }
-#hero-print { position: absolute; right: -6vw; top: -6%; width: 58vw; height: 112%; }
+.hero { position: relative; min-height: calc(100dvh - var(--nav)); display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; padding: 0 var(--pad) var(--pad); overflow: hidden; }
+#hero-print { position: absolute; right: 0; top: 0; width: 52vw; height: 100%; }
 .hero-copy { position: relative; display: grid; gap: 24px; justify-items: start; }
-.brand { line-height: 0; }
-.brand img { width: clamp(170px, 17vw, 260px); height: auto; }
-.hero h1 { font-size: clamp(56px, 9.2vw, 168px); font-stretch: 90%; }
+/* Sticks with only its lower 68px showing. Its background always matches the page behind it:
+   --above fills down to --edge (the next section's top), --below fills the rest. See main.ts. */
+.nav { --above: var(--flamingo); --below: var(--flamingo); --edge: 100%; position: sticky; top: calc(68px - var(--nav)); z-index: 10; background: linear-gradient(var(--above) var(--edge), var(--below) var(--edge)); display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; height: var(--nav); padding: 0 var(--pad); }
+.nav > * { height: 68px; display: flex; align-items: center; }
+.nav a, .nav img { transition: color .2s, filter .2s; }
+/* Softens the edge where the page slides underneath. */
+.nav::after { content: ''; position: absolute; inset: 100% 0 auto; height: 22px; background: linear-gradient(var(--below), transparent); opacity: var(--fade, 1); pointer-events: none; }
+.nav.on-blue nav a { color: #fff; }
+.nav.on-blue img { filter: brightness(0) invert(1); }
+.nav.on-blue :focus-visible { outline-color: #fff; }
+html { scroll-padding-top: 68px; }
+#how { scroll-margin-top: -68px; }
+[data-screen='ready'] .nav, [data-screen='show'] .nav { display: none; }
+.nav nav { display: flex; gap: clamp(14px, 2.4vw, 36px); }
+.nav nav a { padding: 12px 0; color: inherit; font-size: clamp(15px, 1.3vw, 18px); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.nav nav a:hover, .nav [aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.brand { padding: 8px 0; line-height: 0; }
+.brand img { width: clamp(124px, 14vw, 210px); height: auto; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.hero h1 { font-size: clamp(56px, min(8.2vw, 15.5vh), 160px); font-stretch: 90%; }
 .lede { font-size: clamp(19px, 1.7vw, 25px); max-width: 30ch; line-height: 1.35; }
 #pick { position: relative; }
 #file { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
@@ -54,17 +72,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .how li + li { border-top: 2px solid #ffffff40; }
 .how li::before { content: counter(n); font: 900 28px var(--display); color: var(--butter); }
 .how b { font-size: clamp(20px, 2vw, 28px); line-height: 1.2; }
-.private { background: var(--butter); padding: clamp(64px, 9vw, 140px) var(--pad); }
+/* Tall enough for the blue section to scroll fully out from behind the navbar. */
+.private { min-height: calc(100dvh - 120px); padding: clamp(64px, 9vw, 140px) var(--pad); }
 .private p { max-width: 52ch; font-size: 20px; }
 .private p + p { margin-top: 1em; }
-footer { background: var(--butter); padding: 0 var(--pad) 40px; font-size: 15px; }
+footer { padding: 0 var(--pad) 40px; font-size: 15px; }
 
 .hero-copy a, .private a, .legal a, footer a { color: inherit; font-weight: 600; text-underline-offset: 4px; }
-.legal { background: var(--butter); }
-.legal header, .legal main { max-width: 760px; padding: var(--pad); }
-.legal header { padding-bottom: 0; }
-.legal main { padding-top: 0; }
-.legal header a { display: inline-block; }
+.legal main { max-width: 760px; padding: 0 var(--pad) var(--pad); }
 /* Taller tap areas without moving the text. */
 .hero-copy a, .private a, footer a { padding: 12px 0; }
 .legal h1 { font-size: clamp(52px, 9vw, 110px); margin: 32px 0 24px; }
@@ -309,8 +324,8 @@ a.btn { text-decoration: none; }
 
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; align-items: end; }
-  #hero-print { left: 0; right: 0; top: -4%; width: 100%; height: 45%; }
-  .hero-copy { gap: 16px; padding-top: 37dvh; }
+  #hero-print { left: 0; right: 0; width: 100%; height: 38%; }
+  .hero-copy { gap: 16px; padding-top: 34dvh; }
   .hero h1 { font-size: 15.5vw; }
   .how li { grid-template-columns: 2.2ch 1fr; }
   .how span { grid-column: 2; }

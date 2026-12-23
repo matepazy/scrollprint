@@ -50,7 +50,7 @@ function screen(name: 'landing' | 'ready' | 'show') {
   for (const id of ['landing', 'ready', 'show']) $(id).hidden = id !== name;
   document.body.dataset.screen = name;
   stopHero?.();
-  stopHero = name === 'landing' ? mountPrint($<HTMLCanvasElement>('hero-print'), heroPrint, { color: INK.cobalt, still }) : undefined;
+  stopHero = name === 'landing' ? mountPrint($<HTMLCanvasElement>('hero-print'), heroPrint, { color: INK.cobalt, still, scale: 0.4 }) : undefined;
   if (name !== 'show') {
     leave?.();
     leave = undefined;
@@ -64,11 +64,34 @@ function screen(name: 'landing' | 'ready' | 'show') {
     theme(name === 'landing' ? INK.flamingo : INK.cobalt);
   }
   scrollTo(0, 0);
+  paintNav();
 }
 const theme = (c: string) => document.querySelector('meta[name=theme-color]')!.setAttribute('content', c);
 
 const demoData = parseExport(demoExport());
 const heroPrint = computeStats(demoData, yearsIn(demoData)[0].year).print;
+
+/* ---------- Navbar ---------- */
+
+const navbar = document.querySelector<HTMLElement>('.nav')!;
+const FADE = 22;
+/** Paints the navbar with the colours of the sections behind it, so it never shows as a stripe. */
+function paintNav() {
+  if ($('landing').hidden) return;
+  const bar = navbar.getBoundingClientRect();
+  const how = $('how').getBoundingClientRect();
+  const colour = (y: number) => (y >= how.top && y < how.bottom ? 'var(--cobalt)' : 'var(--flamingo)');
+  const edge = [how.top, how.bottom].find((y) => y > bar.top && y < bar.bottom);
+  navbar.style.setProperty('--above', colour(bar.top));
+  navbar.style.setProperty('--below', colour(bar.bottom));
+  navbar.style.setProperty('--edge', edge === undefined ? '100%' : `${edge - bar.top}px`);
+  const seam = [how.top, how.bottom].some((y) => y >= bar.bottom && y < bar.bottom + FADE);
+  navbar.style.setProperty('--fade', seam ? '0' : '1');
+  // The logo and links switch when the edge passes their middle, 34px above the bar's bottom.
+  navbar.classList.toggle('on-blue', colour(bar.bottom - 34) === 'var(--cobalt)');
+}
+addEventListener('scroll', paintNav, { passive: true });
+addEventListener('resize', paintNav);
 
 /* ---------- Opening a file ---------- */
 
@@ -383,3 +406,6 @@ $('close').onclick = () => sheet.close();
 sheet.onclick = (e) => e.target === sheet && sheet.close();
 
 screen('landing');
+// Links such as /#how arrive before the landing page is ready, so follow them now.
+if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+paintNav();
