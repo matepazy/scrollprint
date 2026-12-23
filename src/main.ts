@@ -2,7 +2,7 @@ import '@fontsource-variable/anybody/wdth.css';
 import '@fontsource-variable/familjen-grotesk';
 import './style.css';
 import { Soundtrack } from './audio';
-import { cardBlob, drawCard } from './card';
+import { cardBlob, coloursFor, coloursOf, drawCard, PALETTES, STYLES, type CardStyle } from './card';
 import { demoExport } from './demo';
 import { parseExport, type TikTokData } from './parse';
 import { buzz, Effects } from './fx';
@@ -369,13 +369,51 @@ reel.addEventListener('pointerup', (e) => {
 const canvas = $<HTMLCanvasElement>('card');
 // Made as soon as the card is drawn: iPhones only open the share menu straight after a tap.
 let file: File;
+// The viewer's choices carry over from card to card. 'scene' keeps the colours of the scene itself.
+let cardColour = 'scene';
+let cardStyle: CardStyle = 'Print';
+let making = 0;
 async function makeCard() {
-  await drawCard(canvas, scenes[current], stats.print, hideWords);
-  file = new File([await cardBlob(canvas)], `scrollprint-${stats.year}-${scenes[current].id}.png`, { type: 'image/png' });
+  const turn = ++making;
+  const scene = scenes[current];
+  const colours = cardColour === 'scene' ? coloursOf(scene) : (PALETTES.find((p) => p.name === cardColour) ?? coloursFor(cardColour));
+  await drawCard(canvas, scene, stats.print, { hide: hideWords, style: cardStyle, colours });
+  const blob = await cardBlob(canvas);
+  // A quicker, later choice may already have redrawn the card.
+  if (turn === making) file = new File([blob], `scrollprint-${stats.year}-${scene.id}.png`, { type: 'image/png' });
 }
+
+const swatch = (value: string, label: string, bg = '', fg = '') =>
+  `<label title="${label}" style="--bg:${bg};--fg:${fg}"><input type="radio" name="colour" value="${value}" aria-label="${label}" /><i></i></label>`;
+$('colours').innerHTML =
+  swatch('scene', 'Same as the scene') +
+  PALETTES.map((p) => swatch(p.name, p.name, p.bg, p.fg)).join('') +
+  '<label class="custom" title="Pick any color"><input type="color" id="custom" value="#8c52ff" aria-label="Pick any color" /><i></i></label>';
+$('styles').innerHTML = STYLES.map((s) => `<label><input type="radio" name="style" value="${s}" /><span>${s}</span></label>`).join('');
+const sceneSwatch = $('colours').querySelector<HTMLElement>('label')!;
+sceneSwatch.querySelector('input')!.checked = true;
+$('styles').querySelector('input')!.checked = true;
+$('styles').onchange = (e) => {
+  cardStyle = (e.target as HTMLInputElement).value as CardStyle;
+  void makeCard();
+};
+$('colours').oninput = (e) => {
+  const input = e.target as HTMLInputElement;
+  cardColour = input.value;
+  const custom = input.id === 'custom';
+  const box = $('custom').parentElement!;
+  box.classList.toggle('on', custom);
+  if (custom) {
+    box.style.setProperty('--bg', input.value);
+    $('colours').querySelectorAll<HTMLInputElement>('[type=radio]').forEach((r) => (r.checked = false));
+  }
+  void makeCard();
+};
 
 async function openSheet() {
   $('sheet-hide').hidden = !scenes[current].personal;
+  sceneSwatch.style.setProperty('--bg', scenes[current].bg);
+  sceneSwatch.style.setProperty('--fg', scenes[current].fg);
   await makeCard();
   sheet.showModal();
   // Phones lead with their own share menu; computers lead with the download.
@@ -403,7 +441,10 @@ $('share').onclick = async () => {
   }
 };
 $('close').onclick = () => sheet.close();
-sheet.onclick = (e) => e.target === sheet && sheet.close();
+sheet.onclick = (e) => {
+  // No return value: returning false would cancel clicks on the pickers inside.
+  if (e.target === sheet) sheet.close();
+};
 
 screen('landing');
 // Links such as /#how arrive before the landing page is ready, so follow them now.

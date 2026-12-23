@@ -106,7 +106,13 @@ describe('stats', () => {
     expect(persona({ ...calm, likeRate: 0 }).name).toBe('The Silent Judge');
   });
   it('turns the slider into round guesses and judges them', () => {
-    expect([0, 50, 100].map(guessAt)).toEqual([100, 4500, 200_000]);
+    for (const n of [1, 7, 340, 47_122, 260_005, 1_400_000]) {
+      const top = guessAt(1, n) / n;
+      if (n > 100) expect(top).toBeGreaterThan(1.24);
+      if (n > 100) expect(top).toBeLessThan(1.31);
+      expect(guessAt(0, n)).toBe(1);
+    }
+    expect(guessAt(0.5, 47_122)).toBe(30_400);
     expect(verdict(1000, 44_000)).toMatch(/44×/);
     expect(verdict(40_000, 44_000)).toMatch(/close/);
     expect(verdict(100_000, 44_000)).toMatch(/even more/);

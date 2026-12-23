@@ -103,8 +103,8 @@ export function buildScenes(s: Stats, portrait: boolean): Scene[] {
     id: 'guess', label: 'Guess how many videos you watched', bg: INK.tomato, fg: INK.oxblood, accent: INK.butter,
     mood: { level: 1, cutoff: 1800, shift: 0 },
     visual: '<div class="guess" aria-hidden="true"><span>?</span></div>',
-    copy: `${kicker(`How many videos did you watch in ${s.year}? Be honest`)}<p class="big live" data-in style="--d:.15s"><output id="guess-out">${num(guessAt(50))}</output></p>
-      <input id="guess" type="range" min="0" max="100" value="50" aria-label="Your guess" data-in style="--d:.3s" />
+    copy: `${kicker(`How many videos did you watch in ${s.year}? Be honest`)}<p class="big live" data-in style="--d:.15s"><output id="guess-out">${num(guessAt(0.5, s.videos))}</output></p>
+      <input id="guess" type="range" min="0" max="1" step="0.005" value="0.5" aria-label="Your guess" aria-valuetext="${num(guessAt(0.5, s.videos))}" data-in style="--d:.3s" />
       <div class="actions" data-in style="--d:.45s"><button class="btn" id="guess-ok">Lock it in</button></div>`,
     card: () => ({ kicker: 'Guess how many videos I watched in', value: String(s.year), line: 'Now add a zero.' }),
     enter: (el, stage) => {
@@ -112,16 +112,16 @@ export function buildScenes(s: Stats, portrait: boolean): Scene[] {
       const out = el.querySelector('output')!;
       const mark = el.querySelector<HTMLElement>('.guess')!;
       input.oninput = () => {
-        const text = num(guessAt(+input.value));
+        const text = num(guessAt(+input.value, s.videos));
         if (text === out.textContent) return;
         out.textContent = text;
         input.setAttribute('aria-valuetext', text);
-        mark.style.setProperty('--g', String(+input.value / 100));
-        stage.sound.tick(+input.value / 100);
+        mark.style.setProperty('--g', String(+input.value));
+        stage.sound.tick(+input.value);
         buzz(4);
       };
       el.querySelector<HTMLElement>('#guess-ok')!.onclick = () => {
-        stage.memo.guess = guessAt(+input.value);
+        stage.memo.guess = guessAt(+input.value, s.videos);
         buzz([12, 40, 12]);
         stage.next();
       };

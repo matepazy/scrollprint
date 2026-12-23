@@ -62,11 +62,14 @@ const yearOf = (t: number) => new Date(t).getFullYear();
 const dayIndex = (d: Date) => Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 1)) / 86_400_000);
 export const PRINT_RINGS = 27;
 
-/** Slider position (0 to 100) to a guess from 100 to 200,000, rounded to two digits. */
-export function guessAt(slider: number): number {
-  const raw = 10 ** (2 + (slider / 100) * Math.log10(2000));
-  const unit = 10 ** (Math.floor(Math.log10(raw) + 1e-9) - 1);
-  return Math.round(raw / unit) * unit;
+/**
+ * Slider position (0 to 1) to a guess. The top is 25 to 30% above the real count; the margin
+ * depends on the count, so nobody can work the answer back out from the maximum.
+ */
+export function guessAt(position: number, videos: number): number {
+  const top = videos * (1.25 + (videos % 6) / 100);
+  const unit = Math.max(1, 10 ** (Math.floor(Math.log10(top)) - 2));
+  return Math.max(1, Math.round((position * top) / unit) * unit);
 }
 
 export function verdict(guess: number, actual: number): string {

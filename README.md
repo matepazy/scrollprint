@@ -19,7 +19,7 @@ npm run build    # static site in dist/, host it anywhere
 | `src/print.ts` | The scrollprint, a fingerprint drawn from watch history. |
 | `src/audio.ts` | The soundtrack, synthesised live. |
 | `src/fx.ts` | Hearts, emoji, confetti and vibration. |
-| `src/card.ts` | 1080×1920 share images. |
+| `src/card.ts` | 1080×1920 share images: colors, styles and the site address printed on them (`SITE`). |
 | `src/demo.ts` | Made-up export for the demo. |
 
 ## Good to know

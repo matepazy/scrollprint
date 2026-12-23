@@ -283,6 +283,8 @@ a.btn { text-decoration: none; }
 .answer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .asking { position: absolute; bottom: 0; max-width: 24ch; transition: opacity .3s; }
 .scene:not(.locked) .asking, .scene:not(.locked) .scan { opacity: 0; pointer-events: none; visibility: hidden; }
+/* The answer is laid out over the scanner before it shows, so it must let touches through. */
+.locked .copy { pointer-events: none; }
 .locked .answer { visibility: hidden; }
 .locked .answer [data-in] { animation: none; }
 /* The pad takes over touch so that holding never scrolls the page. */
@@ -316,11 +318,25 @@ a.btn { text-decoration: none; }
 [aria-pressed='true'] .slash { display: block; }
 [aria-pressed='true'] .waves { display: none; }
 
-#sheet { margin: auto; padding: 24px; border: 0; border-radius: 32px; background: #fff; color: var(--oxblood); max-width: min(94vw, 720px); }
+#sheet { margin: auto; max-height: 96dvh; overflow-y: auto; padding: 24px; border: 0; border-radius: 32px; background: #fff; color: var(--oxblood); max-width: min(94vw, 720px); }
 #sheet[open] { display: flex; gap: 24px; align-items: center; animation: rise .5s var(--out-expo); }
 #sheet::backdrop { background: #3a0620b8; }
 #card { height: min(76dvh, 640px); aspect-ratio: 9/16; border-radius: 20px; }
-#sheet .actions { flex-direction: column; min-width: 190px; }
+#sheet .options { display: grid; gap: 22px; width: 268px; }
+#sheet .actions { flex-direction: column; }
+#sheet fieldset { min-width: 0; padding: 0; border: 0; }
+#sheet legend { margin-bottom: 8px; font-weight: 700; }
+#colours, #styles { display: flex; flex-wrap: wrap; gap: 8px; }
+#sheet label { position: relative; cursor: pointer; }
+#sheet label input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+#colours label { width: 44px; height: 44px; }
+#colours i { display: block; height: 100%; border-radius: 50%; background: radial-gradient(circle, var(--fg) 0 26%, var(--bg) 28%); border: 4px solid #fff; box-shadow: 0 0 0 2px #3a062033; }
+#colours .custom i { background: conic-gradient(var(--tomato), var(--butter), #3ddc84, var(--cobalt), var(--flamingo), var(--tomato)); }
+#colours .custom.on i { background: var(--bg); }
+#colours input:checked + i, #colours .custom.on i { box-shadow: 0 0 0 3px var(--oxblood); }
+#styles span { display: grid; place-items: center; min-height: 44px; padding: 0 16px; border-radius: 99px; box-shadow: inset 0 0 0 2px var(--oxblood); font-weight: 700; }
+#styles input:checked + span { background: var(--oxblood); color: #fff; }
+#sheet label:has(:focus-visible) { outline: 3px solid var(--cobalt); outline-offset: 4px; border-radius: 99px; }
 
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; align-items: end; }
@@ -333,7 +349,15 @@ a.btn { text-decoration: none; }
   #s-finale .copy { padding-right: 0; }
   #s-finale .copy .actions { padding-right: 62px; }
   #sheet[open] { flex-direction: column; gap: 16px; }
-  #card { height: min(56dvh, 520px); }
+  #sheet { padding: 18px; }
+  #sheet .options { width: min(100%, 420px); gap: 12px; }
+  #sheet legend { margin: 0 auto 6px; }
+  #colours, #styles { justify-content: center; }
+  #colours { gap: 2px; }
+  #colours label { width: 38px; height: 44px; }
+  #colours i { height: 38px; margin-top: 3px; }
+  #styles span { padding: 0 12px; font-size: 16px; }
+  #card { height: min(44dvh, 520px); }
   #sheet .actions { flex-flow: row wrap; justify-content: center; }
 }
 @media (max-height: 700px) and (max-aspect-ratio: 1/1) {

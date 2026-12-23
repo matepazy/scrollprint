@@ -82,11 +82,15 @@
 
     <dialog id="sheet" aria-label="Share card">
       <canvas id="card" role="img" aria-label="Preview of your card"></canvas>
-      <div class="actions">
-        <button class="btn" id="share" hidden>Share</button>
-        <button class="btn" id="save">Download image</button>
-        <button class="btn ghost" id="sheet-hide" hidden>Hide my words</button>
-        <button class="link" id="close">Close</button>
+      <div class="options">
+        <fieldset><legend>Color</legend><div id="colours"></div></fieldset>
+        <fieldset><legend>Style</legend><div id="styles"></div></fieldset>
+        <div class="actions">
+          <button class="btn" id="share" hidden>Share</button>
+          <button class="btn" id="save">Download image</button>
+          <button class="btn ghost" id="sheet-hide" hidden>Hide my words</button>
+          <button class="link" id="close">Close</button>
+        </div>
       </div>
     </dialog>
   </body>
